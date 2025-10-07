@@ -1,0 +1,6 @@
+[workspace]
+members = [
+    "optimizer-core",
+    "example-db",
+]
+resolver = "3"
