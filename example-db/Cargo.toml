@@ -4,5 +4,5 @@ version = "0.1.0"
 edition = "2024"
 
 [dependencies]
-duckdb = "1.4.1"
+duckdb = { version = "1.4.1", features = ["bundled"] }
 optimizer-core = { version = "0.1.0", path = "../optimizer-core" }

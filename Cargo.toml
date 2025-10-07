@@ -1,6 +1,6 @@
 [workspace]
 members = [
     "optimizer-core",
-    "example-db",
+    "example-db", "runner",
 ]
 resolver = "3"

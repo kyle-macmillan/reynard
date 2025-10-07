@@ -46,7 +46,13 @@ impl Catalog for DuckDbCatalog {
 
     fn schema(&self, table_name: &str) -> Option<Schema> {
         let query = format!("PRAGMA table_info('{}');", table_name);
-        let mut stmt = self.conn.prepare(&query).ok()?;
+        let mut stmt = match self.conn.prepare(&query) {
+            Ok(stmt) => stmt,
+            Err(e) => {
+                eprintln!("Failed to prepare query '{}: {}", query, e);
+                return None;
+            }
+        };
 
         let columns_iter = stmt
             .query_map([], |row| {
@@ -97,12 +103,12 @@ mod tests {
 
     #[test]
     fn test_duckdb_catalog_from_file() {
-        let db_path = Path::new("data/tpc-h.db");
+        let db_path = Path::new("../data/tpc-h.db");
         let catalog = DuckDbCatalog::from_path(db_path).unwrap();
-        let schema = catalog.schema("products").expect("Schema should be found");
-        let stats = catalog.stats("products").expect("Stats should be found");
+        let schema = catalog.schema("nation").expect("Schema should be found");
+        let stats = catalog.stats("nation").expect("Stats should be found");
 
         println!("{:?}", schema);
-        println!("{:?}", stats);
+        println!("States for schema: {:?}", stats);
     }
 }
